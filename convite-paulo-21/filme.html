@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N°21 · A Noite Secreta de Paulo Guerreiro</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--gold:#c9a24e;--gold-l:#ecd59a;--ivory:#efe5cf;--bord:#5a0d17;--sh:150}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;height:100%;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:540px;height:960px;overflow:hidden;background:#000;color:var(--ivory);font-family:'Josefin Sans',sans-serif}
+.sc{position:absolute;inset:0;overflow:hidden;display:none}
+.L{position:absolute;inset:0}
+.abs{position:absolute}
+canvas.full{position:absolute;inset:0;width:540px;height:960px}
+.gold{background:linear-gradient(100deg,#7d5e24 0%,#c9a24e 22%,#ecd59a 38%,#fff4cf 46%,#d6b25e 54%,#9c7631 75%,#c9a24e 100%);
+  background-size:300% 100%;background-position:calc(var(--sh)*1%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.bod{font-family:'Bodoni Moda',serif;font-weight:500}
+.caps{text-transform:uppercase;letter-spacing:.42em;padding-left:.42em}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+/* legendas de diálogo */
+#subs{position:absolute;left:30px;right:30px;bottom:118px;text-align:center;z-index:40;pointer-events:none}
+#subs .who{font-size:12px;letter-spacing:.5em;padding-left:.5em;color:var(--gold);text-transform:uppercase}
+#subs .line{text-wrap:balance;font-family:'Bodoni Moda',serif;font-weight:500;font-size:30px;line-height:1.25;margin-top:10px;color:#f4ead6;
+  text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
+#subs .bar{width:34px;height:1px;background:var(--gold);margin:12px auto 0;opacity:.8}
+/* efeitos globais */
+#smoke,#grain{z-index:30;pointer-events:none}
+#grain{opacity:.075;image-rendering:pixelated}
+#vig{position:absolute;inset:0;z-index:31;pointer-events:none;background:radial-gradient(ellipse 78% 66% at 50% 48%,transparent 52%,rgba(0,0,0,.78) 100%)}
+#leak{position:absolute;inset:-20%;z-index:35;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 50% 40% at 30% 40%,rgba(255,190,90,.95),rgba(255,120,40,.35) 45%,transparent 70%)}
+#flash{position:absolute;inset:0;z-index:36;pointer-events:none;opacity:0;background:#fff3d6}
+#black{position:absolute;inset:0;z-index:37;pointer-events:none;opacity:0;background:#000}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e501c"/><stop offset=".3" stop-color="#e8cd86"/><stop offset=".5" stop-color="#fff0c4"/><stop offset=".7" stop-color="#b8923f"/><stop offset="1" stop-color="#6e501c"/></linearGradient>
+    <linearGradient id="gGoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc95"/><stop offset=".5" stop-color="#b8923f"/><stop offset="1" stop-color="#6e501c"/></linearGradient>
+    <radialGradient id="gBrass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0c0"/><stop offset=".35" stop-color="#d1ab5a"/><stop offset="1" stop-color="#5e4316"/></radialGradient>
+    <radialGradient id="gPearl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f3ece2"/><stop offset=".75" stop-color="#cbbfb4"/><stop offset="1" stop-color="#8f8278"/></radialGradient>
+    <radialGradient id="gWax" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#a01c2e"/><stop offset=".6" stop-color="#650c18"/><stop offset="1" stop-color="#36050b"/></radialGradient>
+    <pattern id="tuft" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="44" height="44" fill="url(#gTuftCell)"/>
+      <path d="M0 .5 H44 M.5 0 V44" stroke="#1a0205" stroke-width="2"/>
+      <circle cx="1" cy="1" r="2.6" fill="#1a0306"/><circle cx="0.4" cy="0.4" r="1" fill="#c79a9a" opacity=".25"/>
+    </pattern>
+    <radialGradient id="gTuftCell" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#8e2230"/><stop offset=".6" stop-color="#5b0f19"/><stop offset="1" stop-color="#2c050b"/></radialGradient>
+  </defs>
+</svg>
+
+<!-- ===================== S1-S3a: BECO + PORTA ===================== -->
+<div class="sc" id="alley">
+  <div class="L" id="alleyCam">
+    <canvas id="bricks" class="full" width="1080" height="1920"></canvas>
+    <div class="abs" id="lampGlow" style="left:255px;top:30px;width:400px;height:420px;background:radial-gradient(circle at 50% 50%,rgba(255,190,100,.42),rgba(255,150,60,.12) 40%,transparent 68%)"></div>
+    <!-- moldura em arco + bandeira (luz da festa por trás) -->
+    <svg class="abs" style="left:0;top:0" width="540" height="960" viewBox="0 0 540 960">
+      <defs>
+        <radialGradient id="fanGlow" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f0b45a"/><stop offset="1" stop-color="#8a4a12"/></radialGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1411"/><stop offset=".5" stop-color="#2c241f"/><stop offset="1" stop-color="#15100d"/></linearGradient>
+      </defs>
+      <path d="M128 782 V300 A142 142 0 0 1 412 300 V782 Z" fill="url(#stone)"/>
+      <path d="M128 782 V300 A142 142 0 0 1 412 300 V782" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+      <path id="fanlight" d="M160 300 A110 110 0 0 1 380 300 Z" fill="url(#fanGlow)"/>
+      <g stroke="#120c08" stroke-width="3.2" fill="none">
+        <path d="M160 300 A110 110 0 0 1 380 300"/>
+        <path d="M200 300 A70 70 0 0 1 340 300"/>
+        <path d="M270 300 V190 M270 300 L192 222 M270 300 L348 222 M270 300 L168 262 M270 300 L372 262"/>
+      </g>
+      <rect x="156" y="298" width="228" height="6" fill="#120c08"/>
+      <text x="270" y="282" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="22" fill="#2a1608" opacity=".85">21</text>
+      <!-- degrau -->
+      <rect x="112" y="780" width="316" height="20" fill="#241d19"/><rect x="112" y="780" width="316" height="2" fill="#4a3d33"/>
+    </svg>
+    <!-- interior visto pela porta aberta -->
+    <div class="abs" id="opening" style="left:160px;top:304px;width:220px;height:476px;overflow:hidden;
+      background:radial-gradient(ellipse 70% 60% at 50% 55%,#fff4d0,#f2b65e 35%,#8a4a14 75%,#2a1206)">
+      <canvas id="openBokeh" width="440" height="952" style="width:220px;height:476px"></canvas>
+    </div>
+    <!-- porta -->
+    <div class="abs" id="doorWrap" style="left:160px;top:304px;width:220px;height:476px;transform-origin:0 50%">
+      <svg width="220" height="476" viewBox="0 0 220 476">
+        <defs>
+          <linearGradient id="lacq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#070707"/><stop offset=".25" stop-color="#1c1b1a"/><stop offset=".33" stop-color="#2a2826"/><stop offset=".42" stop-color="#151413"/><stop offset="1" stop-color="#080808"/></linearGradient>
+          <linearGradient id="slotGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a"/><stop offset="1" stop-color="#a05a18"/></linearGradient>
+        </defs>
+        <rect width="220" height="476" fill="url(#lacq)"/>
+        <g fill="none" stroke="url(#gGold)" stroke-width="1.1">
+          <rect x="18" y="26" width="184" height="424"/>
+          <rect x="30" y="120" width="70" height="140"/><rect x="120" y="120" width="70" height="140"/>
+          <rect x="30" y="286" width="70" height="148"/><rect x="120" y="286" width="70" height="148"/>
+          <path d="M65 286 L65 434 M30 360 H100 M155 286 V434 M120 360 H190" stroke-width=".5" opacity=".6"/>
+          <path d="M30 360 L65 300 L100 360 L65 420 Z M120 360 L155 300 L190 360 L155 420 Z" stroke-width=".7"/>
+        </g>
+        <g fill="url(#gBrass)">
+          <circle cx="24" cy="40" r="2.6"/><circle cx="24" cy="100" r="2.6"/><circle cx="24" cy="160" r="2.6"/><circle cx="24" cy="220" r="2.6"/><circle cx="24" cy="280" r="2.6"/><circle cx="24" cy="340" r="2.6"/><circle cx="24" cy="400" r="2.6"/><circle cx="24" cy="440" r="2.6"/>
+          <circle cx="196" cy="40" r="2.6"/><circle cx="196" cy="100" r="2.6"/><circle cx="196" cy="160" r="2.6"/><circle cx="196" cy="220" r="2.6"/><circle cx="196" cy="280" r="2.6"/><circle cx="196" cy="340" r="2.6"/><circle cx="196" cy="400" r="2.6"/><circle cx="196" cy="440" r="2.6"/>
+        </g>
+        <!-- placa N°21 -->
+        <rect x="80" y="52" width="60" height="26" rx="2" fill="url(#gBrass)"/>
+        <rect x="83" y="55" width="54" height="20" rx="1" fill="none" stroke="#5e4316" stroke-width=".7"/>
+        <text x="110" y="71" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="15" fill="#2a1a06">N°21</text>
+        <!-- postigo -->
+        <rect x="74" y="90" width="72" height="24" rx="3" fill="url(#gBrass)"/>
+        <rect x="83" y="98" width="54" height="9" rx="1" fill="#050302"/>
+        <rect id="slotLight" x="83" y="98" width="54" height="9" rx="1" fill="url(#slotGlow)" opacity="0"/>
+        <rect id="slotShadow" x="100" y="98" width="20" height="9" fill="#2a1408" opacity="0"/>
+        <rect id="slider" x="81" y="96" width="58" height="13" rx="2" fill="url(#gBrass)" stroke="#5e4316" stroke-width=".6"/>
+        <!-- puxador -->
+        <rect x="186" y="232" width="12" height="40" rx="5" fill="url(#gBrass)"/><circle cx="192" cy="252" r="7" fill="url(#gBrass)"/>
+      </svg>
+    </div>
+    <div class="abs" id="underLight" style="left:160px;top:772px;width:220px;height:10px;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,190,100,.9),transparent 70%);filter:blur(2px)"></div>
+    <!-- cartaz -->
+    <div class="abs" id="poster" style="left:24px;top:400px;width:96px;height:150px;transform:rotate(-4deg);
+      background:linear-gradient(160deg,#cdbb90,#b49e70 60%,#8a7650);clip-path:polygon(0 0,100% 2%,98% 78%,92% 84%,96% 90%,88% 100%,0 99%);
+      box-shadow:inset 0 0 18px rgba(60,40,10,.6);opacity:.88">
+      <div style="position:absolute;inset:6px;border:1px solid #2a1d0f"></div>
+      <div class="ctr bod" style="top:15px;font-size:6.4px;letter-spacing:.16em;white-space:nowrap;color:#2a1d0f">UMA NOITE SECRETA</div>
+      <div class="ctr bod" style="top:30px;font-size:52px;line-height:1;color:#1a120a;font-weight:700">22</div>
+      <div class="ctr bod" style="top:88px;font-size:16px;color:#1a120a;letter-spacing:.2em">XII</div>
+      <div style="position:absolute;left:30px;right:30px;top:112px;height:1px;background:#2a1d0f"></div>
+      <div class="ctr" style="top:120px;font-size:11px;letter-spacing:.22em;color:#1a120a;font-weight:600">20H00</div>
+    </div>
+    <!-- candeeiro a gás -->
+    <svg class="abs" style="left:420px;top:150px" width="120" height="160" viewBox="0 0 120 160">
+      <path d="M120 70 H70 Q50 70 50 52 V40" fill="none" stroke="#0c0907" stroke-width="5"/>
+      <path d="M30 46 L50 30 L70 46 Z" fill="#0c0907"/>
+      <path d="M33 48 H67 L62 100 H38 Z" fill="#ffd07a" opacity=".95"/>
+      <path d="M33 48 H67 L62 100 H38 Z M50 48 V100 M35 74 H65" fill="none" stroke="#0c0907" stroke-width="2.4"/>
+      <ellipse id="flame" cx="50" cy="80" rx="5" ry="9" fill="#fff6dc"/>
+      <path d="M36 100 H64 L56 112 H44 Z" fill="#0c0907"/>
+    </svg>
+    <canvas id="ground" class="full" width="1080" height="1920" style="pointer-events:none"></canvas>
+  </div>
+  <canvas id="rain" class="full" width="1080" height="1920"></canvas>
+  <div class="abs" id="cap1" style="left:34px;bottom:96px">
+    <div style="width:34px;height:1px;background:var(--gold);margin-bottom:14px"></div>
+    <div style="font-size:13px;letter-spacing:.38em;color:var(--ivory)">TERÇA-FEIRA, 22 DE DEZEMBRO</div>
+    <div style="font-size:13px;letter-spacing:.38em;color:var(--gold);margin-top:9px">19H59 · ALGURES NA CIDADE</div>
+  </div>
+</div>
+
+<!-- ===================== S3b: BEM-VINDO ===================== -->
+<div class="sc" id="welcome">
+  <div class="L" id="welBg" style="background:radial-gradient(ellipse 75% 60% at 50% 48%,#ffe3a0,#e9a24c 30%,#7a3e10 65%,#160904)"></div>
+  <canvas id="bokehW" class="full" width="1080" height="1920"></canvas>
+  <div class="L" id="welDark" style="background:radial-gradient(ellipse 60% 40% at 50% 46%,rgba(36,16,4,.6),transparent 75%);opacity:0"></div>
+  <div class="L" id="welTxt" style="text-shadow:none">
+    <div class="ctr caps" id="w1" style="top:300px;font-size:15px;letter-spacing:.55em;color:var(--ivory)">Bem-vindo aos</div>
+    <div class="ctr bod gold" id="w2" style="top:338px;font-size:78px;line-height:1;letter-spacing:.06em">LOUCOS</div>
+    <div class="ctr bod gold" id="w3" style="top:420px;font-size:78px;line-height:1;letter-spacing:.06em">ANOS 20</div>
+    <div class="ctr bod gold" id="w4" style="top:508px;font-size:150px;line-height:1">+1</div>
+  </div>
+</div>
+
+<!-- ===================== S4: A SALA ===================== -->
+<div class="sc" id="room">
+  <div class="L" id="roomCam">
+    <svg class="abs" style="left:0;top:0" width="540" height="960" viewBox="0 0 540 960" id="roomSvg">
+      <defs>
+        <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat" gradientUnits="userSpaceOnUse" x2-="" >
+          <stop offset="0" stop-color="#2a050a"/><stop offset=".5" stop-color="#7a1424"/><stop offset="1" stop-color="#2a050a"/>
+        </linearGradient>
+        <pattern id="pleats" width="30" height="10" patternUnits="userSpaceOnUse"><rect width="30" height="10" fill="url(#pleatG)"/></pattern>
+        <linearGradient id="pleatG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22040a"/><stop offset=".45" stop-color="#6e1220"/><stop offset=".6" stop-color="#8c1b2c"/><stop offset="1" stop-color="#22040a"/></linearGradient>
+        <radialGradient id="spot" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0706"/><stop offset=".6" stop-color="#17100b"/><stop offset="1" stop-color="#0a0706"/></linearGradient>
+      </defs>
+      <rect width="540" height="960" fill="url(#wallG)"/>
+      <!-- painéis Art Déco laterais -->
+      <g stroke="url(#gGoldV)" stroke-width=".8" fill="none" opacity=".75">
+        <path d="M20 660 V250 L60 200 V660 M30 660 V255 M40 660 V240 M50 660 V228"/>
+        <path d="M520 660 V250 L480 200 V660 M510 660 V255 M500 660 V240 M490 660 V228"/>
+        <path d="M70 660 V330 Q70 300 95 290 V660"/><path d="M470 660 V330 Q470 300 445 290 V660"/>
+      </g>
+      <!-- arco do palco -->
+      <path d="M110 640 V330 Q110 230 270 220 Q430 230 430 330 V640" fill="#0b0605" stroke="url(#gGold)" stroke-width="2"/>
+      <path d="M122 640 V334 Q122 244 270 234 Q418 244 418 334 V640" fill="url(#pleats)"/>
+      <path d="M122 640 V334 Q122 244 270 234 Q418 244 418 334 V640" fill="url(#spot)"/>
+      <path d="M122 334 Q122 244 270 234 Q418 244 418 334 Q330 300 270 330 Q210 300 122 334 Z" fill="#3a0710"/>
+      <path d="M122 334 Q210 300 270 330 Q330 300 418 334" fill="none" stroke="url(#gGold)" stroke-width="1.2"/>
+      <!-- palco + banda (silhuetas de instrumentos) -->
+      <rect x="104" y="620" width="332" height="22" fill="#120b07"/><rect x="104" y="620" width="332" height="2" fill="url(#gGold)"/>
+      <!-- bombo com N°21 -->
+      <circle cx="270" cy="578" r="44" fill="#0d0907" stroke="url(#gGold)" stroke-width="3"/>
+      <circle cx="270" cy="578" r="38" fill="#e9dcc0" opacity=".9"/>
+      <text x="270" y="592" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="34" fill="#1a1108">N°21</text>
+      <!-- microfone -->
+      <path d="M232 620 V470" stroke="#0a0705" stroke-width="3"/><rect x="223" y="436" width="18" height="34" rx="8" fill="#151010" stroke="url(#gGold)" stroke-width="1.2"/>
+      <path d="M226 444 H238 M226 450 H238 M226 456 H238 M226 462 H238" stroke="#b8923f" stroke-width=".6"/>
+      <!-- letreiro N°21 -->
+      <g id="marquee">
+        <rect x="160" y="110" width="220" height="96" fill="#070504" stroke="url(#gGold)" stroke-width="2"/>
+        <rect x="168" y="118" width="204" height="80" fill="none" stroke="url(#gGold)" stroke-width=".7"/>
+        <text x="270" y="183" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="64" fill="#ffe7a8" style="filter:drop-shadow(0 0 6px rgba(255,200,110,.9))">N°21</text>
+        <g id="bulbs"></g>
+      </g>
+      <g id="chand"></g>
+      <g id="floor"></g>
+      <rect x="0" y="642" width="540" height="318" fill="url(#floorRefl)"/>
+      <defs><linearGradient id="floorRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf80" stop-opacity=".28"/><stop offset=".35" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient></defs>
+    </svg>
+  </div>
+  <canvas id="bokehR" class="full" width="1080" height="1920"></canvas>
+  <div class="abs" id="dancers" style="inset:0;pointer-events:none"></div>
+  <div class="abs" style="left:0;right:0;bottom:0;height:330px;background:linear-gradient(transparent,rgba(0,0,0,.85) 55%)"></div>
+  <div class="abs" id="lt4" style="left:0;right:0;bottom:120px;text-align:center">
+    <div class="caps" style="font-size:13px;color:var(--ivory)">A noite secreta de</div>
+    <div class="bod gold" style="font-size:40px;letter-spacing:.14em;padding-left:.14em;margin-top:12px">PAULO GUERREIRO</div>
+    <div style="width:40px;height:1px;background:var(--gold);margin:14px auto 0"></div>
+  </div>
+</div>
+
+<!-- ===================== S5: MARTINI ===================== -->
+<div class="sc" id="martini">
+  <div class="L" style="background:radial-gradient(ellipse 80% 60% at 50% 40%,#3a2210,#120805 70%,#050202)"></div>
+  <canvas id="bokehM" class="full" width="1080" height="1920"></canvas>
+  <div class="abs" id="glassWrap" style="left:95px;top:150px;width:350px;height:520px;transform-origin:50% 60%">
+    <svg width="350" height="520" viewBox="0 0 350 520">
+      <defs>
+        <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b0" stop-opacity=".75"/><stop offset="1" stop-color="#d9b867" stop-opacity=".45"/></linearGradient>
+        <linearGradient id="glassL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".15" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+        <radialGradient id="olive" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#b5c46a"/><stop offset=".6" stop-color="#5f7426"/><stop offset="1" stop-color="#2c3a10"/></radialGradient>
+      </defs>
+      <ellipse cx="175" cy="506" rx="80" ry="10" fill="#000" opacity=".5"/>
+      <!-- copa -->
+      <path d="M20 60 L330 60 L180 250 Q175 256 170 250 Z" fill="url(#glassL)"/>
+      <path d="M48 96 L302 96 L180 250 Q175 256 170 250 Z" fill="url(#liq)"/>
+      <ellipse cx="175" cy="96" rx="127" ry="10" fill="#fff3cf" opacity=".35"/>
+      <ellipse cx="175" cy="60" rx="155" ry="13" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+      <path d="M20 60 L170 250 M330 60 L180 250" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>
+      <path d="M44 70 L160 222" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+      <!-- palito e azeitonas -->
+      <path d="M110 20 L210 190" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="110" cy="20" r="5" fill="url(#gBrass)"/>
+      <ellipse cx="168" cy="122" rx="20" ry="16" fill="url(#olive)" transform="rotate(58 168 122)"/>
+      <circle cx="160" cy="110" r="5" fill="#a3242c"/>
+      <ellipse cx="190" cy="158" rx="19" ry="15" fill="url(#olive)" transform="rotate(58 190 158)" opacity=".85"/>
+      <!-- pé -->
+      <path d="M171 252 L171 480 M179 252 L179 480" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <rect x="171" y="252" width="8" height="228" fill="#fff" opacity=".08"/>
+      <ellipse cx="175" cy="488" rx="78" ry="12" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ===================== S6: RELÓGIO ===================== -->
+<div class="sc" id="watch">
+  <div class="L" style="background:radial-gradient(ellipse 80% 60% at 50% 45%,#2a1a0e,#0d0705 65%,#040202)"></div>
+  <canvas id="bokehWa" class="full" width="1080" height="1920"></canvas>
+  <div class="abs" id="watchWrap" style="left:60px;top:150px;width:420px;height:540px;transform-origin:50% 62%">
+    <svg width="420" height="540" viewBox="0 0 420 540" id="watchSvg">
+      <defs>
+        <radialGradient id="dial" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".7" stop-color="#e9dfc6"/><stop offset="1" stop-color="#c8b98f"/></radialGradient>
+        <linearGradient id="caseG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".3" stop-color="#b98f3c"/><stop offset=".55" stop-color="#fff1c8"/><stop offset=".8" stop-color="#8a6524"/><stop offset="1" stop-color="#d9b867"/></linearGradient>
+      </defs>
+      <!-- corrente -->
+      <g id="chain" fill="none" stroke="url(#gGold)" stroke-width="3"></g>
+      <!-- coroa -->
+      <ellipse cx="210" cy="82" rx="26" ry="20" fill="none" stroke="url(#caseG)" stroke-width="7"/>
+      <rect x="194" y="96" width="32" height="26" rx="4" fill="url(#caseG)"/>
+      <path d="M198 98 V120 M204 98 V120 M210 98 V120 M216 98 V120 M222 98 V120" stroke="#6e501c" stroke-width="1"/>
+      <rect x="201" y="120" width="18" height="12" fill="url(#caseG)"/>
+      <!-- caixa -->
+      <circle cx="210" cy="320" r="190" fill="url(#caseG)"/>
+      <circle cx="210" cy="320" r="178" fill="none" stroke="#6e501c" stroke-width="1.2" opacity=".7"/>
+      <circle cx="210" cy="320" r="170" fill="url(#gGoldV)"/>
+      <circle cx="210" cy="320" r="160" fill="url(#dial)"/>
+      <circle cx="210" cy="320" r="150" fill="none" stroke="#2a2016" stroke-width=".8"/>
+      <circle cx="210" cy="320" r="140" fill="none" stroke="#2a2016" stroke-width=".5"/>
+      <g id="ticks" stroke="#2a2016"></g>
+      <g id="nums" font-family="Bodoni Moda" font-weight="500" fill="#1d160f" text-anchor="middle"></g>
+      <text x="210" y="252" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="16" fill="#1d160f" letter-spacing="2">N°21</text>
+      <text x="210" y="268" text-anchor="middle" font-family="Josefin Sans" font-size="7" fill="#5a4a36" letter-spacing="3">EDIÇÃO PRIVADA</text>
+      <!-- pequeno segundos -->
+      <circle cx="210" cy="395" r="30" fill="none" stroke="#2a2016" stroke-width=".7"/>
+      <g id="subTicks" stroke="#2a2016" stroke-width=".7"></g>
+      <line id="secHand" x1="210" y1="400" x2="210" y2="370" stroke="#1c2a52" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="210" cy="395" r="2.4" fill="#1c2a52"/>
+      <!-- ponteiros Breguet azulados -->
+      <g id="hourHand"><path d="M207 325 L208.5 260 Q200 250 210 238 Q220 250 211.5 260 L213 325 Z" fill="#1c2a52"/><circle cx="210" cy="250" r="7" fill="none" stroke="#1c2a52" stroke-width="2.4"/></g>
+      <g id="minHand"><path d="M208 325 L209 200 Q203 192 210 180 Q217 192 211 200 L212 325 Z" fill="#1c2a52"/><circle cx="210" cy="194" r="5.5" fill="none" stroke="#1c2a52" stroke-width="2"/></g>
+      <circle cx="210" cy="320" r="7" fill="#1c2a52"/><circle cx="210" cy="320" r="2.5" fill="#c9a24e"/>
+      <!-- reflexo do vidro -->
+      <path d="M90 230 Q150 160 250 165 Q170 190 110 270 Z" fill="#fff" opacity=".18"/>
+    </svg>
+  </div>
+  <div class="L" id="dateCard" style="opacity:0;background:rgba(5,3,2,.62)">
+    <div class="ctr caps" style="top:318px;font-size:14px;color:var(--gold)">Guarda a data</div>
+    <div class="ctr caps" style="top:360px;font-size:20px;font-weight:300;color:var(--ivory)">Terça-feira</div>
+    <div class="ctr bod gold" style="top:392px;font-size:168px;line-height:1">22</div>
+    <div class="ctr caps" style="top:580px;font-size:20px;font-weight:300;color:var(--ivory)">Dezembro · 2026</div>
+    <div class="ctr bod gold" style="top:630px;font-size:46px;letter-spacing:.14em;padding-left:.14em">20H00</div>
+  </div>
+</div>
+
+<!-- ===================== S7: DRESS CODE ===================== -->
+<div class="sc" id="dress">
+  <div class="L" style="background:radial-gradient(ellipse 70% 55% at 50% 52%,#241c18,#0c0908 70%,#050404)"></div>
+  <div class="L" id="dressCam">
+    <svg class="abs" style="left:0;top:0" width="540" height="960" viewBox="0 0 540 960">
+      <defs>
+        <radialGradient id="felt" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#2b2725"/><stop offset=".7" stop-color="#121010"/><stop offset="1" stop-color="#070606"/></radialGradient>
+        <radialGradient id="crown" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#3a3532"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient>
+        <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".35" stop-color="#3b3b3d"/><stop offset=".5" stop-color="#0b0b0c"/><stop offset=".7" stop-color="#2a2a2c"/><stop offset="1" stop-color="#050505"/></linearGradient>
+      </defs>
+      <!-- chapéu (vista de cima) -->
+      <g transform="translate(370 520) rotate(-14) scale(.8)">
+        <ellipse cx="6" cy="10" rx="148" ry="132" fill="#000" opacity=".55"/>
+        <ellipse cx="0" cy="0" rx="146" ry="130" fill="url(#felt)"/>
+        <ellipse cx="0" cy="0" rx="146" ry="130" fill="none" stroke="#000" stroke-width="3"/>
+        <ellipse cx="0" cy="0" rx="138" ry="122" fill="none" stroke="#2c2826" stroke-width="1" stroke-dasharray="2 3"/>
+        <ellipse cx="0" cy="-4" rx="86" ry="74" fill="#0a0909"/>
+        <ellipse cx="0" cy="-4" rx="84" ry="72" fill="none" stroke="#1d1b1b" stroke-width="12"/>
+        <path d="M-70 -4 Q0 -78 70 -4 Q0 64 -70 -4 Z" fill="url(#crown)"/>
+        <path d="M-40 -6 Q0 -40 40 -6" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round"/>
+        <path d="M84 -10 L104 -22 L100 4 Z" fill="#141313"/>
+      </g>
+      <!-- laço de seda -->
+      <g transform="translate(175 340) rotate(-8) scale(1.05)">
+        <ellipse cx="4" cy="8" rx="100" ry="40" fill="#000" opacity=".55"/>
+        <path d="M0 0 C-30 -40 -90 -44 -98 -20 C-104 0 -104 10 -98 24 C-88 46 -30 40 0 0 Z" fill="url(#silk)"/>
+        <path d="M0 0 C30 -40 90 -44 98 -20 C104 0 104 10 98 24 C88 46 30 40 0 0 Z" fill="url(#silk)"/>
+        <path d="M-60 -18 Q-40 0 -60 20 M60 -18 Q40 0 60 20" stroke="#000" stroke-width="2" fill="none" opacity=".7"/>
+        <rect x="-16" y="-20" width="32" height="40" rx="9" fill="url(#silk)" stroke="#000" stroke-width="1"/>
+      </g>
+      <!-- botões de punho -->
+      <g transform="translate(420 300)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="url(#gBrass)" transform="rotate(45)"/><rect x="-9" y="-9" width="18" height="18" rx="2" fill="#080707" transform="rotate(45)"/></g>
+      <g transform="translate(462 330)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="url(#gBrass)" transform="rotate(45)"/><rect x="-9" y="-9" width="18" height="18" rx="2" fill="#080707" transform="rotate(45)"/></g>
+      <g id="pearls"></g>
+    </svg>
+  </div>
+  <div class="ctr" id="dcTitle" style="top:110px">
+    <div class="caps" style="font-size:13px;color:var(--gold)">Dress code</div>
+    <div class="bod gold" style="font-size:54px;margin-top:12px;letter-spacing:.03em">Rigor Anos 20</div>
+  </div>
+</div>
+
+<!-- ===================== S8: A CADEIRA ===================== -->
+<div class="sc" id="chair">
+  <div class="L" id="chairCam">
+    <div class="L" style="background:radial-gradient(ellipse 60% 50% at 50% 42%,#1d120c,#080504 70%,#020101)"></div>
+    <svg class="abs" style="left:0;top:0" width="540" height="960" viewBox="0 0 540 960">
+      <g stroke="url(#gGoldV)" fill="none" opacity=".35" stroke-width=".8">
+        <path d="M150 640 V180 L270 110 L390 180 V640"/><path d="M170 640 V190 L270 132 L370 190 V640"/>
+        <path d="M270 132 V60 M230 150 L190 80 M310 150 L350 80"/>
+      </g>
+      <path d="M0 700 H540 V960 H0 Z" fill="#0b0706"/>
+      <path d="M190 0 L350 0 L470 760 L70 760 Z" fill="url(#beam)" opacity=".5"/>
+      <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></linearGradient></defs>
+      <ellipse cx="270" cy="770" rx="230" ry="40" fill="#ffd590" opacity=".08"/>
+    </svg>
+    <!-- mesa lateral -->
+    <svg class="abs" id="table" style="left:380px;top:560px" width="160" height="230" viewBox="0 0 160 230">
+      <ellipse cx="80" cy="40" rx="76" ry="16" fill="#1a110c" stroke="url(#gGold)" stroke-width="1.2"/>
+      <path d="M76 56 V220 M84 56 V220" stroke="#140c08" stroke-width="6"/><ellipse cx="80" cy="222" rx="34" ry="6" fill="#140c08"/>
+      <rect x="40" y="-6" width="10" height="40" fill="#efe3c6"/>
+      <ellipse id="candle" cx="45" cy="-14" rx="4" ry="9" fill="#fff3cf"/>
+      <circle id="candleGlow" cx="45" cy="-12" r="34" fill="#ffc870" opacity=".25"/>
+      <path d="M100 30 L112 8 Q122 -2 116 -20 L116 -40 H108 V-20 Q102 -2 100 30" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".35"/>
+    </svg>
+    <!-- costas da cadeira -->
+    <div class="abs" id="chairBack" style="left:110px;top:300px;width:320px;height:470px;transform-origin:50% 60%">
+      <svg width="320" height="470" viewBox="0 0 320 470">
+        <defs><clipPath id="backClip"><path d="M20 440 V90 Q20 10 160 6 Q300 10 300 90 V440 Z"/></clipPath>
+          <linearGradient id="backShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="backTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".22"/><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs>
+        <path d="M20 440 V90 Q20 10 160 6 Q300 10 300 90 V440 Z" fill="#3a0810"/>
+        <rect width="320" height="470" fill="url(#tuft)" clip-path="url(#backClip)"/>
+        <path d="M20 440 V90 Q20 10 160 6 Q300 10 300 90 V440 Z" fill="url(#backShade)"/>
+        <path d="M20 440 V90 Q20 10 160 6 Q300 10 300 90 V440 Z" fill="url(#backTop)"/>
+        <g id="nails" fill="url(#gBrass)"></g>
+        <!-- monograma PG gravado a ouro -->
+        <text x="160" y="250" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="92" fill="#1a0306" opacity=".8" transform="translate(2 3)">PG</text>
+        <text x="160" y="250" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="92" fill="url(#gGold)">PG</text>
+        <rect x="20" y="440" width="280" height="14" fill="#1c0306"/>
+        <path d="M40 454 L34 470 M280 454 L286 470" stroke="#0d0705" stroke-width="8"/>
+      </svg>
+    </div>
+    <!-- frente da cadeira com o anfitrião na sombra -->
+    <div class="abs" id="chairFront" style="left:70px;top:250px;width:400px;height:540px;transform-origin:50% 60%;display:none">
+      <svg width="400" height="540" viewBox="0 0 400 540">
+        <defs><clipPath id="frontClip"><path d="M70 470 V120 Q70 40 200 36 Q330 40 330 120 V470 Z"/></clipPath>
+          <radialGradient id="fShade" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>
+        <!-- braços da cadeira -->
+        <path d="M20 520 V300 Q20 260 60 260 Q90 262 92 300 V520 Z" fill="#4a0a14"/>
+        <path d="M380 520 V300 Q380 260 340 260 Q310 262 308 300 V520 Z" fill="#4a0a14"/>
+        <path d="M70 470 V120 Q70 40 200 36 Q330 40 330 120 V470 Z" fill="#3a0810"/>
+        <rect width="400" height="540" fill="url(#tuft)" clip-path="url(#frontClip)"/>
+        <path d="M70 470 V120 Q70 40 200 36 Q330 40 330 120 V470 Z" fill="url(#fShade)"/>
+        <!-- figura: smoking na penumbra -->
+        <path d="M95 520 Q96 330 140 290 Q170 268 200 266 Q230 268 260 290 Q304 330 305 520 Z" fill="#050404"/>
+        <path d="M140 290 Q170 268 200 266 Q230 268 260 290" fill="none" stroke="#e8c27a" stroke-opacity=".45" stroke-width="1.5"/>
+        <path d="M172 276 L200 420 L228 276 Q214 282 200 282 Q186 282 172 276 Z" fill="#d9d2c4"/>
+        <path d="M172 276 L200 420 L228 276" fill="none" stroke="#050404" stroke-width="10"/>
+        <path d="M184 288 L200 296 L216 288 L216 304 L200 298 L184 304 Z" fill="#050404"/>
+        <circle cx="200" cy="330" r="2.2" fill="#c9a24e"/><circle cx="200" cy="356" r="2.2" fill="#c9a24e"/>
+        <defs><radialGradient id="headSh" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#050404"/><stop offset=".7" stop-color="#050404" stop-opacity=".85"/><stop offset="1" stop-color="#050404" stop-opacity="0"/></radialGradient>
+        <linearGradient id="topDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030202"/><stop offset=".42" stop-color="#030202" stop-opacity=".9"/><stop offset=".55" stop-color="#030202" stop-opacity="0"/></linearGradient></defs>
+        <ellipse cx="200" cy="205" rx="80" ry="95" fill="url(#headSh)"/>
+        <rect x="60" y="20" width="280" height="300" fill="url(#topDark)"/>
+        <path d="M158 170 Q162 128 200 124 Q238 128 242 170" fill="none" stroke="#e8c27a" stroke-opacity=".18" stroke-width="1.4"/>
+        <!-- charuto -->
+        <path d="M100 440 L150 430" stroke="#3a2416" stroke-width="7" stroke-linecap="round"/>
+        <circle id="ember" cx="98" cy="441" r="4.5" fill="#ff7a2a"/>
+        <circle id="emberGlow" cx="98" cy="441" r="16" fill="#ff8a3a" opacity=".3"/>
+      </svg>
+    </div>
+    <!-- envelope -->
+    <svg class="abs" id="env8" style="left:392px;top:560px;display:none" width="130" height="80" viewBox="0 0 130 80">
+      <rect x="2" y="6" width="126" height="70" fill="#0c0b0b" stroke="url(#gGold)" stroke-width="1"/>
+      <path d="M2 6 L65 44 L128 6" fill="none" stroke="url(#gGold)" stroke-width="1"/>
+      <circle cx="65" cy="44" r="12" fill="url(#gWax)"/>
+      <text x="65" y="48.5" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="10" fill="#d9b867">PG</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ===================== S9: FECHO ===================== -->
+<div class="sc" id="end" style="background:radial-gradient(ellipse 80% 60% at 50% 45%,#1a130e,#0a0807 70%,#040303)">
+  <svg class="abs" style="left:0;top:0" width="540" height="960" viewBox="0 0 540 960" id="endFrame">
+    <g fill="none" stroke="url(#gGold)">
+      <rect x="22" y="22" width="496" height="916" stroke-width="1"/>
+      <rect x="32" y="32" width="476" height="896" stroke-width=".5"/>
+      <g id="ec" stroke-width=".8"><path d="M32 100 H52 V72 H72 V52 H100 V32"/><path d="M32 124 H62 V82 H82 V62 H124 V32" stroke-width=".5"/><path d="M40 40 L48 32 L56 40 L48 48 Z" fill="#c9a24e" stroke="none"/></g>
+      <use href="#ec" transform="translate(540 0) scale(-1 1)"/><use href="#ec" transform="translate(0 960) scale(1 -1)"/><use href="#ec" transform="translate(540 960) scale(-1 -1)"/>
+    </g>
+  </svg>
+  <div class="L" id="endTxt">
+    <div class="ctr e caps" style="top:128px;font-size:12px;color:var(--gold)">Os loucos anos 20 + 1</div>
+    <div class="ctr e bod gold" style="top:150px;font-size:176px;line-height:1"><span style="font-size:.34em;vertical-align:1.3em;margin-right:3px">N°</span>21</div>
+    <div class="ctr e" style="top:358px"><div style="width:60px;height:1px;background:var(--gold);margin:0 auto"></div></div>
+    <div class="ctr e bod" style="top:378px;font-size:27px;letter-spacing:.22em;padding-left:.22em;color:var(--ivory)">PAULO GUERREIRO</div>
+    <div class="ctr e caps" style="top:440px;font-size:15px;color:var(--ivory);letter-spacing:.34em">Terça · 22 · XII · 20H00</div>
+    <div class="ctr e caps" style="top:492px;font-size:11.5px;color:var(--gold)">Senha à porta</div>
+    <div class="ctr e" style="top:516px"><div class="bod gold" style="display:inline-block;font-size:30px;letter-spacing:.12em;padding:10px 22px 8px 28px;border:1px solid rgba(201,162,78,.85);outline:1px solid rgba(201,162,78,.4);outline-offset:5px">VINTE E UM</div></div>
+    <div class="ctr e caps" style="top:604px;font-size:11.5px;color:var(--gold)">Dress code</div>
+    <div class="ctr e bod" style="top:626px;font-size:24px;color:var(--ivory);letter-spacing:.06em">Rigor Anos 20</div>
+    <div class="ctr e caps" style="top:690px;font-size:11.5px;color:var(--gold)">Local</div>
+    <div class="ctr e" style="top:712px;font-size:17px;font-weight:300;letter-spacing:.06em;color:var(--ivory)">Secreto. Revelado a quem confirmar.</div>
+    <div class="ctr e" id="cta" style="top:772px"><div class="caps" style="display:inline-block;font-size:15px;font-weight:600;letter-spacing:.32em;padding:15px 20px 13px 26px;color:#120c06;background:linear-gradient(100deg,#9c7631,#ecd59a 45%,#fff4cf 50%,#c9a24e 60%,#9c7631)">Confirma a tua presença</div></div>
+    <div class="ctr e" style="top:836px;font-size:15px;font-weight:300;letter-spacing:.08em;color:var(--ivory)">Responde a esta mensagem.</div>
+  </div>
+</div>
+
+<!-- ===================== GLOBAIS ===================== -->
+<canvas id="smoke" class="full" width="540" height="960"></canvas>
+<div id="subs"><div class="who"></div><div class="line"></div><div class="bar"></div></div>
+<div id="vig"></div>
+<canvas id="grain" class="full" width="270" height="480"></canvas>
+<div id="leak"></div>
+<div id="flash"></div>
+<div id="black"></div>
+</div>
+
+<script>
+/* ================== N°21 · linha do tempo (120 BPM, 1 compasso = 2 s) ================== */
+const DUR = 52;
+const $ = id => document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function rnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+
+const SCENES = {alley:[0,8.75], welcome:[8.55,12], room:[12,18], martini:[18,24], watch:[24,30], dress:[30,36], chair:[36,44], end:[44,52]};
+const SUBS = [
+  [5.25,6.45,'O porteiro','Festa privada. Senha?'],
+  [6.55,7.8,'Tu','Vinte e um.'],
+  [19.1,21.35,'A anfitriã','Para ti. O Paulo está à tua espera…'],
+  [21.45,23.8,'A anfitriã','…para celebrar os 21 anos dele.'],
+  [26.2,28.25,'O cavalheiro do relógio','Vinte horas. Não posso falhar.'],
+  [30.9,33.05,'O cavalheiro','Fato, laço e chapéu, meu caro.'],
+  [33.2,35.75,'A dama','E pérolas, querida. Sempre pérolas.'],
+  [40.3,42.25,'Paulo','Revelo-te o local secreto…'],
+  [42.35,43.9,'Paulo','…quando confirmares este convite.'],
+];
+const CUTS = [4, 8, 12, 18, 24, 30, 36, 41, 44, 48];
+
+/* ---------- texturas pré-desenhadas ---------- */
+(function bricks(){
+  const c=$('bricks').getContext('2d'), R=rnd(7); c.scale(2,2);
+  c.fillStyle='#120b09'; c.fillRect(0,0,540,960);
+  const bh=22,bw=60;
+  for(let y=0,row=0;y<960;y+=bh,row++){
+    for(let x=-(row%2)*bw/2;x<540;x+=bw){
+      const l=6+R()*6, h=8+R()*10, s=28+R()*18;
+      c.fillStyle=`hsl(${h},${s}%,${l}%)`; c.fillRect(x+1.5,y+1.5,bw-3,bh-3);
+      c.fillStyle=`rgba(0,0,0,${R()*.25})`; c.fillRect(x+1.5,y+bh-6,bw-3,4.5);
+      for(let k=0;k<6;k++){c.fillStyle=`rgba(255,220,180,${R()*.05})`;c.fillRect(x+R()*bw,y+R()*bh,2,1)}
+    }
+  }
+  const g=c.createRadialGradient(430,230,20,430,230,560); g.addColorStop(0,'rgba(255,170,80,.16)'); g.addColorStop(.55,'rgba(0,0,0,.35)'); g.addColorStop(1,'rgba(0,0,0,.85)');
+  c.fillStyle=g; c.fillRect(0,0,540,960);
+})();
+(function ground(){
+  const c=$('ground').getContext('2d'), R=rnd(9); c.scale(2,2);
+  const y0=800;
+  const g=c.createLinearGradient(0,y0,0,960); g.addColorStop(0,'#0d0907'); g.addColorStop(1,'#050303');
+  c.fillStyle=g; c.fillRect(0,y0,540,160);
+  for(let y=y0+4;y<960;y+=14+(y-y0)*.06){
+    const rh=8+(y-y0)*.06;
+    for(let x=-20+R()*20;x<560;x+=rh*2.2+R()*8){
+      const v=16+R()*12; c.fillStyle=`rgba(${v+4},${v},${v-2},.95)`;
+      c.beginPath(); c.ellipse(x,y,rh*1.05,rh*.42,0,0,7); c.fill();
+      c.fillStyle='rgba(255,210,150,.05)'; c.beginPath(); c.ellipse(x-2,y-2,rh*.6,rh*.15,0,0,7); c.fill();
+    }
+  }
+  // reflexos molhados (luz da porta e do candeeiro)
+  c.filter='blur(7px)';
+  const r1=c.createLinearGradient(0,y0,0,960); r1.addColorStop(0,'rgba(255,190,100,.5)'); r1.addColorStop(1,'rgba(255,190,100,0)');
+  c.fillStyle=r1; c.fillRect(205,y0,130,160);
+  const r2=c.createLinearGradient(0,y0,0,960); r2.addColorStop(0,'rgba(255,200,120,.35)'); r2.addColorStop(1,'rgba(255,200,120,0)');
+  c.fillStyle=r2; c.fillRect(455,y0,30,160);
+})();
+// bokeh (estático por cena, desenhado em cada frame com deriva)
+function makeBokeh(seed,n,warm){const R=rnd(seed);return Array.from({length:n},()=>({x:R()*540,y:R()*960,r:8+R()*46,a:.08+R()*.28,vx:(R()-.5)*10,vy:(R()-.5)*6,ph:R()*6.28,c:warm?(R()<.8?[255,196+R()*40,120+R()*60]:[200,40,50]):[255,220,170]}))}
+const BK={W:makeBokeh(11,60,true),R:makeBokeh(12,40,true),M:makeBokeh(13,46,true),Wa:makeBokeh(14,30,true),O:makeBokeh(15,26,true)};
+function drawBokeh(id,list,t,k=1,scale=1){
+  const cv=$(id),c=cv.getContext('2d'),sx=cv.width/540,sy=cv.height/960;
+  c.setTransform(sx,0,0,sy,0,0); c.clearRect(0,0,540,960); c.globalCompositeOperation='lighter';
+  for(const b of list){
+    const x=((b.x+b.vx*t)%600+600)%600-30, y=((b.y+b.vy*t)%1020+1020)%1020-30, r=b.r*scale;
+    const a=b.a*k*(.75+.25*Math.sin(t*1.3+b.ph));
+    const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,`rgba(${b.c[0]|0},${b.c[1]|0},${b.c[2]|0},${a})`);
+    g.addColorStop(.7,`rgba(${b.c[0]|0},${b.c[1]|0},${b.c[2]|0},${a*.6})`); g.addColorStop(1,`rgba(${b.c[0]|0},${b.c[1]|0},${b.c[2]|0},0)`);
+    c.fillStyle=g; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+  }
+  c.globalCompositeOperation='source-over';
+}
+// chuva
+const RR=rnd(3), RAIN=Array.from({length:300},()=>({x:RR()*600-30,y:RR()*960,l:14+RR()*26,v:900+RR()*500,a:.12+RR()*.3}));
+function drawRain(t,k){
+  const c=$('rain').getContext('2d'); c.setTransform(2,0,0,2,0,0); c.clearRect(0,0,540,960); if(k<=0) return;
+  c.lineCap='round';
+  for(const d of RAIN){
+    const y=((d.y+d.v*t)%1000+1000)%1000-40, x=d.x+ (y*.08);
+    const near=Math.max(0,1-Math.hypot(x-455,y-230)/260);
+    c.strokeStyle=`rgba(${200+55*near},${210+30*near},${230-60*near},${(d.a+near*.5)*k})`; c.lineWidth=.8+near*.6;
+    c.beginPath(); c.moveTo(x,y); c.lineTo(x+d.l*.08,y+d.l); c.stroke();
+  }
+  const R2=rnd(Math.floor(t*30));
+  for(let i=0;i<14;i++){const x=R2()*540,y=805+R2()*150; c.strokeStyle=`rgba(230,220,200,${.35*k})`; c.lineWidth=.8; c.beginPath(); c.ellipse(x,y,3+R2()*4,1+R2(),0,0,7); c.stroke();}
+}
+// fumo
+const SR=rnd(5), SMOKE=Array.from({length:14},()=>({x:SR()*540,y:SR()*960,r:120+SR()*170,vx:(SR()-.5)*10,vy:-8-SR()*10,ph:SR()*6.28,a:.025+SR()*.035}));
+function drawSmoke(t,k){
+  const c=$('smoke').getContext('2d'); c.clearRect(0,0,540,960); if(k<=0) return;
+  for(const p of SMOKE){
+    const x=((p.x+p.vx*t+40*Math.sin(t*.25+p.ph))%740+740)%740-100, y=((p.y+p.vy*t)%1300+1300)%1300-170;
+    const g=c.createRadialGradient(x,y,0,x,y,p.r), a=p.a*k*(.7+.3*Math.sin(t*.5+p.ph));
+    g.addColorStop(0,`rgba(230,210,190,${a})`); g.addColorStop(1,'rgba(230,210,190,0)');
+    c.fillStyle=g; c.fillRect(x-p.r,y-p.r,p.r*2,p.r*2);
+  }
+}
+// grão
+const gx=$('grain').getContext('2d');
+const GR=Array.from({length:6},(_,k)=>{const im=gx.createImageData(270,480),R=rnd(99+k);for(let i=0;i<im.data.length;i+=4){const v=R()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}return im});
+
+/* ---------- construção de elementos repetidos ---------- */
+// lâmpadas do letreiro
+const BULBS=[];(function(){const g=$('bulbs');const pts=[];for(let x=166;x<=374;x+=13){pts.push([x,113]);}for(let y=126;y<=196;y+=13)pts.push([377,y]);for(let x=374;x>=166;x-=13)pts.push([x,203]);for(let y=196;y>=126;y-=13)pts.push([163,y]);
+  pts.forEach(([x,y])=>BULBS.push(el('circle',{cx:x,cy:y,r:2.8,fill:'#fff1c4'},g)));})();
+// lustres
+const CHAND=[];(function(){const g=$('chand');[[90,.7],[270,1],[450,.7]].forEach(([cx,s])=>{
+  const grp=el('g',{},g); CHAND.push({grp,cx,s});
+  el('line',{x1:cx,y1:0,x2:cx,y2:40*s,stroke:'#6e501c','stroke-width':1.5},grp);
+  el('circle',{cx,cy:70*s,r:70*s,fill:'url(#chGlow)'},grp);
+  const R=rnd(cx);
+  [[36,10,50],[56,14,70],[40,12,92],[22,8,108]].forEach(([rx,ry,cy])=>{
+    for(let i=0;i<22;i++){const a=i/22*Math.PI*2;const x=cx+Math.cos(a)*rx*s,y=cy*s+Math.sin(a)*ry*s;
+      el('line',{x1:x,y1:y,x2:x,y2:y+9*s,stroke:'#fff4d8','stroke-opacity':.55,'stroke-width':.8},grp);
+      el('circle',{cx:x,cy:y+9*s,r:1.3*s+R()*.6,fill:'#fffbe8',opacity:.6+R()*.4},grp);}
+  });
+  el('ellipse',{cx,cy:70*s,rx:12*s,ry:20*s,fill:'#fff6d8',opacity:.9},grp);
+});
+const d=el('defs',{},g);const rg=el('radialGradient',{id:'chGlow'},d);el('stop',{offset:0,'stop-color':'#ffe6b0','stop-opacity':.55},rg);el('stop',{offset:1,'stop-color':'#ffe6b0','stop-opacity':0},rg);})();
+// chão em xadrez com perspetiva
+(function(){const g=$('floor');const vx=270,vy=430,y0=642,y1=960;
+  const rows=[];for(let i=0;i<=12;i++){const z=i/12;rows.push(y0+(y1-y0)*Math.pow(z,1.7))}
+  for(let r=0;r<rows.length-1;r++){const ya=rows[r],yb=rows[r+1];
+    for(let c=-12;c<12;c++){const w=60;const xa1=vx+(c*w)*(ya-vy)/(y1-vy)*2.2,xa2=vx+((c+1)*w)*(ya-vy)/(y1-vy)*2.2,xb1=vx+(c*w)*(yb-vy)/(y1-vy)*2.2,xb2=vx+((c+1)*w)*(yb-vy)/(y1-vy)*2.2;
+      el('polygon',{points:`${xa1},${ya} ${xa2},${ya} ${xb2},${yb} ${xb1},${yb}`,fill:((r+c)&1)?'#0b0908':'#6d655a'},g);}}
+})();
+// dançarinos (silhuetas desfocadas em primeiro plano)
+const DANCERS=[];(function(){const box=$('dancers');
+  const mk=(w)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;top:0;left:0;width:${w}px;height:960px;filter:blur(14px);`;
+    d.innerHTML=`<div style="position:absolute;left:${w*.18}px;top:300px;width:${w*.34}px;height:${w*.4}px;border-radius:50%;background:#030202"></div>
+    <div style="position:absolute;left:0;top:${300+w*.34}px;width:${w*.7}px;height:900px;border-radius:${w*.3}px ${w*.3}px 0 0;background:#030202"></div>
+    <div style="position:absolute;left:${w*.55}px;top:${330}px;width:${w*.3}px;height:${w*.34}px;border-radius:50%;background:#050303"></div>
+    <div style="position:absolute;left:${w*.45}px;top:${330+w*.28}px;width:${w*.55}px;height:900px;border-radius:${w*.3}px ${w*.3}px 0 0;background:#050303"></div>`;
+    box.appendChild(d);return d;};
+  DANCERS.push({e:mk(330),a:12.4,b:15.4,dir:1,y:180});DANCERS.push({e:mk(300),a:15.0,b:17.9,dir:-1,y:240});})();
+// relógio: marcadores e numeração romana
+(function(){const tk=$('ticks'),nm=$('nums'),st=$('subTicks');const R=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'];
+  for(let i=0;i<60;i++){const a=i/60*Math.PI*2;const r1=150,r2=i%5?145:140;el('line',{x1:210+Math.sin(a)*r1,y1:320-Math.cos(a)*r1,x2:210+Math.sin(a)*r2,y2:320-Math.cos(a)*r2,'stroke-width':i%5?.6:1.6},tk)}
+  for(let i=0;i<12;i++){if(i===6)continue;const a=i/12*Math.PI*2,r=118;const t=el('text',{x:210+Math.sin(a)*r,y:320-Math.cos(a)*r+8,'font-size':i%3===0?26:21,transform:`rotate(${i*30} ${210+Math.sin(a)*r} ${320-Math.cos(a)*r})`},nm);t.textContent=R[i]}
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;el('line',{x1:210+Math.sin(a)*30,y1:395-Math.cos(a)*30,x2:210+Math.sin(a)*26,y2:395-Math.cos(a)*26},st)}
+  const ch=$('chain');let x=232,y=86;for(let i=0;i<16;i++){const nx=x+16,ny=y-9+i*.9;el('ellipse',{cx:(x+nx)/2,cy:(y+ny)/2,rx:9,ry:4.5,transform:`rotate(${-28+i*2.2} ${(x+nx)/2} ${(y+ny)/2})`},ch);x=nx-4;y=ny;}
+})();
+// pérolas
+(function(){const g=$('pearls');const R=rnd(31);const pts=[];
+  for(let i=0;i<46;i++){const u=i/45;const a=-1.2+u*Math.PI*1.78;const x=150+Math.cos(a)*105,y=600+Math.sin(a)*78;pts.push([x+ (y-600)*.25,y+Math.sin(u*6)*5])}
+  pts.forEach(([x,y],i)=>{el('circle',{cx:x+2,cy:y+3,r:8.5,fill:'#000',opacity:.5},g)});
+  pts.forEach(([x,y],i)=>{el('circle',{cx:x,cy:y,r:8.3+R()*.6,fill:'url(#gPearl)'},g);el('circle',{cx:x-2.6,cy:y-2.8,r:1.8,fill:'#fff',opacity:.9},g)});
+  el('rect',{x:pts[45][0]-8,y:pts[45][1]-6,width:16,height:12,rx:3,fill:'url(#gBrass)'},g);
+})();
+// tachas da cadeira
+(function(){const g=$('nails');for(let i=0;i<=40;i++){const u=i/40;const a=Math.PI*(1-u);const x=160+Math.cos(a)*140,y=90-Math.sin(a)*80*(1-Math.abs(Math.cos(a))*.05);el('circle',{cx:x,cy:Math.max(10,y),r:3.2},g)}
+  for(let y=100;y<=436;y+=12){el('circle',{cx:22,cy:y,r:3.2},g);el('circle',{cx:298,cy:y,r:3.2},g)}})();
+
+/* ---------- legendas ---------- */
+const subW=$('subs').querySelector('.who'),subL=$('subs').querySelector('.line'),subB=$('subs').querySelector('.bar');
+function doSubs(t){
+  const s=SUBS.find(s=>t>=s[0]-.05&&t<s[1]+.25);
+  if(!s){$('subs').style.opacity=0;return}
+  if(subL.textContent!==s[3]){subW.textContent=s[2];subL.textContent=s[3]}
+  const p=eOut(seg(t,s[0],s[0]+.3)), q=seg(t,s[1],s[1]+.22);
+  $('subs').style.opacity=(p*(1-q)).toFixed(3);
+  $('subs').style.transform=`translateY(${(1-p)*12}px)`;
+}
+
+/* ======================== RENDER ======================== */
+function show(id,t){const [a,b]=SCENES[id];const on=t>=a&&t<b;$(id).style.display=on?'block':'none';return on?t-a:null}
+function render(t){
+  document.documentElement.style.setProperty('--sh',(150-((t*40)%260)).toFixed(1));
+  // tremor de câmara / balanço de película
+  const wob=`translate(${(Math.sin(t*37)*.35).toFixed(2)}px,${(Math.cos(t*29)*.35).toFixed(2)}px)`;
+
+  /* --- S1/S2/S3a: beco, postigo, porta --- */
+  let lt=show('alley',t);
+  drawRain(t, lt!==null ? 1-seg(t,8.0,8.5) : 0);
+  if(lt!==null){
+    let sc,ox,oy,ty=0;
+    if(t<4){ sc=1+.12*eIO(seg(t,0,4)); ox=270; oy=420; ty=2.5*Math.sin(t*2*Math.PI*1.5); }
+    else if(t<8){ sc=2.9+.35*eOut(seg(t,4,8)); ox=270; oy=405;
+      for(const k of [4.1,4.42,4.74,7.82]){const d=t-k; if(d>0&&d<.18) ty+=Math.sin(d*90)*5*(1-d/.18);} }
+    else { sc=1.25+5.5*eIn(seg(t,8.15,8.75)); ox=270; oy=545; }
+    $('alleyCam').style.transformOrigin=`${ox}px ${oy}px`;
+    $('alleyCam').style.transform=`translateY(${ty}px) scale(${sc})`;
+    // porta: postigo e abertura
+    const slideP=eIO(seg(t,5.05,5.35))*(1-eIO(seg(t,7.45,7.7)));
+    $('slider').setAttribute('x',81-56*slideP);
+    $('slotLight').setAttribute('opacity',slideP);
+    $('slotShadow').setAttribute('opacity',slideP*(t>5.6&&t<7.3?.85:0));
+    $('slotShadow').setAttribute('x',95+8*Math.sin(t*1.7));
+    const open=eOut(seg(t,8.0,8.6));
+    $('doorWrap').style.transform=`perspective(700px) rotateY(${-100*open}deg)`;
+    drawBokeh('openBokeh',BK.O,t,open*1.2,.9);
+    const fl=.82+.1*Math.sin(t*9)+.06*Math.sin(t*17+1);
+    $('lampGlow').style.opacity=fl.toFixed(3); $('flame').setAttribute('ry',8.5+Math.sin(t*23)*.8);
+    $('underLight').style.opacity=(.7+.3*Math.sin(t*5.3)*Math.sin(t*3.1)).toFixed(3);
+    $('fanlight').style.opacity=(.85+.15*Math.sin(t*4.7)).toFixed(3);
+    $('cap1').style.opacity=(eOut(seg(t,.2,1))*(1-seg(t,3.6,3.95))).toFixed(3);
+  }
+
+  /* --- S3b: bem-vindo --- */
+  lt=show('welcome',t);
+  if(lt!==null){
+    drawBokeh('bokehW',BK.W,t,1.1,1);
+    const dim=seg(t,8.6,9.6);
+    $('welBg').style.filter=`brightness(${(1.5-1.1*eIO(dim)).toFixed(3)})`;
+    $('welDark').style.opacity=eIO(seg(t,9.2,9.9)).toFixed(3);
+    const io=(id,a,from=20)=>{const p=eOut(seg(t,a,a+.45));const o=$(id);o.style.opacity=p*(1-seg(t,11.55,11.9));o.style.transform=`translateY(${(1-p)*from}px)`;o.style.filter=`blur(${((1-p)*6).toFixed(2)}px)`};
+    io('w1',8.9); io('w2',9.15); io('w3',9.4);
+    const p4=seg(t,10.0,10.22), o4=$('w4');
+    o4.style.opacity=(t>=10?1:0)*(1-seg(t,11.55,11.9));
+    o4.style.transform=`scale(${(2.6-1.6*eOut(p4)+ (t>10.5&&t<10.62?.06:0)).toFixed(3)})`;
+    const out=eIn(seg(t,11.5,12));
+    $('welTxt').style.transform=`scale(${1+out*.5})`; $('welTxt').style.filter=`blur(${out*10}px)`;
+  }
+
+  /* --- S4: a sala --- */
+  lt=show('room',t);
+  if(lt!==null){
+    const p=seg(t,12,18);
+    $('roomCam').style.transformOrigin='270px 300px';
+    $('roomCam').style.transform=`scale(${(1.02+.13*eIO(p)).toFixed(4)}) translateY(${(-10*p).toFixed(2)}px)`;
+    const ph=t*9; BULBS.forEach((b,i)=>{const v=((i-ph)%4+4)%4<1.3?1:.28; b.setAttribute('opacity',v)});
+    CHAND.forEach((c,i)=>c.grp.setAttribute('transform',`rotate(${(Math.sin(t*.8+i)*1.2).toFixed(3)} ${c.cx} 0)`));
+    drawBokeh('bokehR',BK.R,t,.8,.9);
+    DANCERS.forEach(d=>{const q=seg(t,d.a,d.b);const x=d.dir>0?-420+q*1000:560-q*1000;d.e.style.transform=`translate(${x}px,${d.y}px)`;d.e.style.opacity=q>0&&q<1?.92:0});
+    const lp=eOut(seg(t,13.6,14.3)), lq=seg(t,17.4,17.8);
+    $('lt4').style.opacity=lp*(1-lq); $('lt4').style.transform=`translateY(${(1-lp)*14}px)`;
+  }
+
+  /* --- S5: martini --- */
+  lt=show('martini',t);
+  if(lt!==null){
+    drawBokeh('bokehM',BK.M,t,1,1.3);
+    const enter=eOut(seg(t,18,18.9)), clink=t>19&&t<19.25?Math.sin((t-19)*60)*1.2*(1-(t-19)/.25):0;
+    const push=.95+.12*eIO(seg(t,18.9,24));
+    $('glassWrap').style.transform=`translateX(${(1-enter)*420}px) rotate(${(1-enter)*14+clink}deg) scale(${push})`;
+  }
+
+  /* --- S6: relógio --- */
+  lt=show('watch',t);
+  if(lt!==null){
+    drawBokeh('bokehWa',BK.Wa,t,.55,1.1);
+    // 19:59:44 -> 20:00:00 às 26,0 s; depois continua
+    const secs = (19*3600+59*60+44) + (t-24)*8;   // tempo acelerado até às 20h
+    const clock = t<26 ? secs : 20*3600 + (t-26);
+    const h=(clock/3600)%12, m=(clock/60)%60, s=clock%60;
+    $('hourHand').setAttribute('transform',`rotate(${h*30} 210 320)`);
+    $('minHand').setAttribute('transform',`rotate(${m*6} 210 320)`);
+    const sq=Math.floor((t-24)*4)/4; const ss=(44+sq*8)%60;
+    $('secHand').setAttribute('transform',`rotate(${(t<26?ss:(t-26)*6)*6} 210 395)`);
+    const p=seg(t,24,30);
+    $('watchWrap').style.transform=`scale(${(.96+.14*eIO(p)).toFixed(4)}) rotate(${(-3+4*p).toFixed(3)}deg)`;
+    const dc=eOut(seg(t,28.3,28.75));
+    $('dateCard').style.opacity=dc;
+    $('watchWrap').style.filter=`blur(${(dc*7).toFixed(2)}px)`;
+  }
+
+  /* --- S7: dress code --- */
+  lt=show('dress',t);
+  if(lt!==null){
+    const p=seg(t,30,36);
+    $('dressCam').style.transformOrigin='270px 520px';
+    $('dressCam').style.transform=`scale(${(1.04+.08*p).toFixed(4)}) rotate(${(-2+3*p).toFixed(3)}deg) translateY(${(8-16*p).toFixed(2)}px)`;
+    const tp=eOut(seg(t,30.15,30.75));
+    $('dcTitle').style.opacity=tp*(1-seg(t,35.6,35.95)); $('dcTitle').style.transform=`translateY(${(1-tp)*14}px)`;
+  }
+
+  /* --- S8: a cadeira --- */
+  lt=show('chair',t);
+  if(lt!==null){
+    const p=seg(t,36,40.9);
+    $('chairCam').style.transformOrigin='270px 540px';
+    const turnOut=seg(t,40.85,41.15), turnIn=seg(t,41.15,41.55);
+    $('chairCam').style.transform=`scale(${(1+.12*eIO(p)).toFixed(4)})`;
+    const back=$('chairBack'),front=$('chairFront');
+    if(t<41.15){ back.style.display='block'; front.style.display='none';
+      back.style.transform=`perspective(900px) rotateY(${(88*eIn(turnOut)).toFixed(2)}deg)`; back.style.filter=`blur(${(turnOut*4).toFixed(2)}px)`;}
+    else { back.style.display='none'; front.style.display='block';
+      front.style.transform=`perspective(900px) rotateY(${(-88*(1-eOut(turnIn))).toFixed(2)}deg) scale(${(1+.05*seg(t,41.5,44)).toFixed(4)})`; front.style.filter=`blur(${((1-turnIn)*4).toFixed(2)}px)`;}
+    const fl=.85+.15*Math.sin(t*8.3)*Math.sin(t*5.1);
+    $('candleGlow').setAttribute('opacity',(.22*fl).toFixed(3)); $('candle').setAttribute('ry',8.5+Math.sin(t*21)*.9);
+    const inhale=Math.max(0,Math.sin(clamp((t-41.8)/1.2)*Math.PI));
+    $('ember').setAttribute('r',4.2+inhale*1.8); $('emberGlow').setAttribute('opacity',.25+inhale*.5);
+    // envelope desliza na mesa
+    const ev=$('env8'); ev.style.display=t>41.15?'block':'none';
+    const e=eOut(seg(t,42.6,43.3)); ev.style.transform=`translate(${(-25*e).toFixed(2)}px,${(-18*e).toFixed(2)}px) scale(${(1+.25*e).toFixed(3)})`;
+    $('table').style.opacity=1;
+  }
+
+  /* --- S9: fecho --- */
+  lt=show('end',t);
+  if(lt!==null){
+    const items=[...document.querySelectorAll('#endTxt .e')];
+    const times=[44.5, 44.0, 44.35, 44.55, 45.0, 45.5, 45.65, 46.0, 46.15, 46.5, 46.65, 48.0, 48.3];
+    items.forEach((o,i)=>{const a=times[i]??46; const p=eOut(seg(t,a,a+.4));
+      const big=i===1; o.style.opacity=p; o.style.transform=big?`scale(${(1.25-.25*eOut(seg(t,a,a+.5))).toFixed(3)})`:`translateY(${((1-p)*14).toFixed(2)}px)`;
+      o.style.filter=`blur(${((1-p)*5).toFixed(2)}px)`;});
+    const pulse=t>48?1+.035*Math.sin((t-48)*5)*Math.exp(-(t-48)*.6):1;
+    $('cta').style.transform=`scale(${pulse.toFixed(4)})`;
+    $('endTxt').style.transform=`scale(${(1+.025*seg(t,44,52)).toFixed(4)})`;
+  }
+
+  /* --- globais --- */
+  drawSmoke(t, t<8.2?.35:(t<36?1:1.2));
+  doSubs(t);
+  gx.putImageData(GR[Math.floor(t*24)%6],0,0);
+  // luz/flash nos cortes (com genica)
+  let leak=0,flash=0;
+  for(const c of CUTS){const d=t-c; if(d>=-.06&&d<.6){leak=Math.max(leak,Math.exp(-Math.max(0,d)*7)*(d<0?(d+.06)/.06:1))}}
+  if(t>=8&&t<8.5) flash=Math.max(flash,1-seg(t,8,8.5));
+  if(t>=10&&t<10.25) flash=Math.max(flash,.55*(1-seg(t,10,10.25)));
+  if(t>=44&&t<44.35) flash=Math.max(flash,.8*(1-seg(t,44,44.35)));
+  if(t>=48&&t<48.3) flash=Math.max(flash,.35*(1-seg(t,48,48.3)));
+  $('leak').style.opacity=(leak*.7).toFixed(3);
+  $('leak').style.transform=`translateX(${((t*60)%200-100).toFixed(1)}px)`;
+  $('flash').style.opacity=flash.toFixed(3);
+  let blk=0; if(t>35.85&&t<36.2) blk=1-Math.abs(t-36.02)/.18; if(t>51.4) blk=seg(t,51.4,52);
+  $('black').style.opacity=clamp(blk).toFixed(3);
+  $('stage').style.transform=wob;
+}
+window.render=render; window.DUR=DUR;
+const isRender=location.search.includes('render');
+render(isRender?0:.5);
+</script>
+</body>
+</html>
