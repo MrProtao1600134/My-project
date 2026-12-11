@@ -18,7 +18,7 @@ BEAT, PHASE = 0.3004, 0.285          # 200 BPM medidos na gravacao; cortes caem 
 # (tipo, fonte, inicio, batidas, centro-x do recorte 4:5, legenda {who,line,cap}, flash)
 SHOTS = [
     ('card', 'abre', 0, 8, 0, None, False),
-    ('film', 'I_doorman', 14.0, 8, .50, dict(cap='Terça-feira, 22 de Dezembro<br>19h59 · algures na cidade'), False),
+    ('film', 'I_doorman', 14.0, 8, .50, dict(cap='Terça-feira, 22 de Dezembro<br>20h00 · algures na cidade'), False),
     ('film', 'L_nighthawk', 4.0, 10, .45, None, False),
     ('film', 'L_back2', 6.0, 10, .60, dict(who='O porteiro', line='— Festa privada. Senha?'), False),
     ('card', 'vinte', 0, 6, 0, None, True),
