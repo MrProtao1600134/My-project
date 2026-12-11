@@ -27,9 +27,9 @@ SHOTS = [
     ('film', 'O_balloon', 8.0, 8, .50, dict(cap='A noite secreta de<br>Paulo Guerreiro'), False),
     ('film', 'L_club', 10.0, 6, .50, None, False),
     ('film', 'L_club2', 39.0, 10, .50, dict(who='O anfitrião', line='— Estou à tua espera…'), False),
-    ('film', 'O_crowd', 14.0, 12, .50, dict(who='O anfitrião', line='— …mas tens de vir vestido a&nbsp;rigor.'), False),
-    ('film', 'I_ritz', 76.5, 10, .50, dict(who='Cavalheiros', line='Fato, laço e chapéu.'), False),
-    ('film', 'L_furs', 6.0, 10, .70, dict(who='Senhoras', line='Vestido de franjas, plumas e pérolas.'), False),
+    ('film', 'O_crowd', 14.0, 12, .50, dict(who='O anfitrião', line='— …e vem a condizer com a época.'), False),
+    ('film', 'I_ritz', 76.5, 10, .50, dict(who='Sugestão · Cavalheiros', line='Laços, suspensórios e muita&nbsp;pinta.'), False),
+    ('film', 'L_furs', 6.0, 10, .70, dict(who='Sugestão · Senhoras', line='Franjas, plumas e pérolas&nbsp;q.b.'), False),
     ('card', 'hora', 0, 10, 0, None, True),
     ('film', 'O_dance', 40.0, 6, .50, None, False),
     # FINAL: senhor de costas a fumar charuto (plano de 1928 + fumo de tools/fumo.py)
