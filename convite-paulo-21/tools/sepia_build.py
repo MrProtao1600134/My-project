@@ -26,13 +26,15 @@ SHOTS = [
     ('film', 'L_door', 16.0, 8, .50, dict(cap='A noite secreta de<br>Paulo Guerreiro'), False),
     ('film', 'O_balloon', 8.0, 8, .50, dict(cap='A noite secreta de<br>Paulo Guerreiro'), False),
     ('film', 'L_club', 10.0, 6, .50, None, False),
-    ('film', 'L_door', 4.0, 10, .55, dict(who='O anfitrião', line='— Estou à tua espera…'), False),
+    ('film', 'L_club2', 39.0, 10, .50, dict(who='O anfitrião', line='— Estou à tua espera…'), False),
     ('film', 'O_crowd', 14.0, 12, .50, dict(who='O anfitrião', line='— …mas tens de vir vestido a&nbsp;rigor.'), False),
     ('film', 'I_ritz', 76.5, 10, .50, dict(who='Cavalheiros', line='Fato, laço e chapéu.'), False),
     ('film', 'L_furs', 6.0, 10, .70, dict(who='Senhoras', line='Vestido de franjas, plumas e pérolas.'), False),
     ('card', 'hora', 0, 10, 0, None, True),
     ('film', 'O_dance', 40.0, 6, .50, None, False),
-    # FINAL: senhor de costas a fumar charuto
+    # FINAL: senhor de costas a fumar charuto (plano de 1928 + fumo de tools/fumo.py)
+    ('film', 'O_smoke', 0.0, 8, .50, dict(who='Paulo', line='— Confirma para te revelar o local secreto.'), False),
+    ('film', 'O_smoke', 2.4, 8, .50, dict(who='Paulo', line='— Espero por ti para celebrar.'), False),
     ('card', 'fim', 0, 22, 0, None, True),
 ]
 
