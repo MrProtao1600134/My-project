@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:transparent}
+  #c{position:relative;width:540px;height:960px;overflow:hidden;color:#efe3c8;font-family:'Josefin Sans',sans-serif}
+  /* janela do filme: 540x675 a partir de y=142.5 */
+  .win{position:absolute;left:0;right:0;top:142px;height:676px;border-top:1px solid rgba(201,162,78,.75);border-bottom:1px solid rgba(201,162,78,.75)}
+  .win:after{content:"";position:absolute;left:0;right:0;top:4px;bottom:4px;border-top:1px solid rgba(201,162,78,.3);border-bottom:1px solid rgba(201,162,78,.3)}
+  .top{position:absolute;top:0;left:0;right:0;height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+  .logo{font-family:'Bodoni Moda',serif;font-weight:500;font-size:34px;line-height:1;background:linear-gradient(100deg,#8a6a2c,#e4c983 35%,#fff0c4 48%,#c9a24e 60%,#8a6a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo small{font-size:.42em;vertical-align:.95em;margin-right:2px}
+  .tag{font-size:10px;letter-spacing:.5em;padding-left:.5em;color:#c9a24e;text-transform:uppercase}
+  .bot{position:absolute;top:818px;left:26px;right:26px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .who{font-size:11px;letter-spacing:.48em;padding-left:.48em;color:#c9a24e;text-transform:uppercase;margin-bottom:9px}
+  .line{font-family:'Bodoni Moda',serif;font-weight:500;font-size:23px;line-height:1.25;text-wrap:balance}
+  .cap{font-size:13px;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;color:#efe3c8;line-height:1.7;text-wrap:balance}
+</style>
+</head>
+<body>
+<div id="c">
+  <div class="win"></div>
+  <div class="top"><div class="logo"><small>N°</small>21</div><div class="tag">Os loucos anos 20 + 1</div></div>
+  <div class="bot" id="bot"></div>
+</div>
+<script>
+window.setSub = (who, line, cap) => {
+  const b = document.getElementById('bot');
+  b.innerHTML = (who ? `<div class="who">${who}</div>` : '') + (line ? `<div class="line">${line}</div>` : '') + (cap ? `<div class="cap">${cap}</div>` : '');
+};
+</script>
+</body>
+</html>
